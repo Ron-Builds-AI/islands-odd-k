@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The islands at odd k for the weights (1, k, 2): a length law},pdfauthor={Ronald Lee Hampton Jr.}}
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\setlength{\textheight}{9in}
+\setlength{\topmargin}{-0.5in}
+\hyphenation{Hampton}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The islands at odd $k$ for the weights $(1,k,2)$: a length law}
+\author{Ronald Lee Hampton Jr., VetTech Homefront LLC}
+\date{27 November 2026; revised 28 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} At the weights $(1,k,2)$ and odd $k\ge3$, the vanishing pairs of the author's pass-sum note, together with three small zeros, fall into islands joined by two root swaps. This note proves that every island has exactly $2v_2(k+3)+4$ members, at every height (Theorem~\ref{thm:main}). The proof is elementary: one invariant of the walk, and the $2$-adic order. It was drafted with an AI instrument; a second AI model that did not draft it checked it line by line and found no step that fails; and every identity and count in it was checked by exact computation over the ranges of Section~\ref{sec:comp}. No mathematician has read it. Counsel's review is pending. Each statement below says whether it is proved here, checked by exact computation over a named range, read from a named source, or inferred. The computations are evidence beside the proof, not proof. Nothing here is called new; Section~\ref{sec:lit} says what the searches done found and did not find.
+
+\section{The setting}\label{sec:setting}
+
+\subsection{The equation}
+For weights $(c_0,c_1,c_2)$ and the generalized binomial $\binom{z}{j}=z(z-1)\cdots(z-j+1)/j!$ (zero for $j<0$), put
+\[
+Q_n(z)=\sum_{m=0}^{\min(2,n)}c_m\binom{z+n-m-1}{n-m},
+\]
+as the pass-sum note does at the weights $(1,4,1)$ \cite[Section 1.2]{H} and, in its remark on weights, at other weights \cite[Section 4.6]{H}. A \emph{vanishing pair} is an integer pair $(p,l)$ with $Q_{p+l}(-l)=0$. This note takes $(c_0,c_1,c_2)=(1,k,2)$ with $k$ odd, $k\ge3$, and integers $p\le1$, $l\ge0$ with $x=p+l\ge0$.
+
+\medskip
+\noindent\textbf{Three neighbours in one row.} The term of $Q_{p+l}(-l)$ at $m$ is $c_m\binom{p-m-1}{x-m}$. By the upper negation rule it is $c_m(-1)^{x-m}\binom{l}{x-m}$, since $(x-m)-(p-m-1)-1=l$, and by the symmetry of row $l$ it is $c_m(-1)^{x-m}\binom{l}{m-p}$. So
+\begin{equation}\label{eq:row}
+Q_{p+l}(-l)=(-1)^x\Bigl[\binom{l}{-p}-k\binom{l}{1-p}+2\binom{l}{2-p}\Bigr]
+\end{equation}
+(a term with $m>x$, absent from the sum, is zero on the right too, since then $m-p>l$). So a vanishing pair is a solution $(n,K)=(l,-p)$ of
+\[
+A\binom{n}{K}+B\binom{n}{K+1}+C\binom{n}{K+2}=0,\qquad(A,B,C)=(1,-k,2),
+\]
+the equation of Luca and Szalay \cite[eq.~(3), page 54]{LS}, whose $k$ is our $K$. [Proved by the two rules; checked against the definition of $Q_n$, N1.]
+
+\medskip
+\noindent\textbf{The conic.} Put $t=2-p=K+2$ and $x=l+p=n-K$. When $0\le K\le l$, divide \eqref{eq:row} by $\binom{l}{K}$ and multiply by $(K+1)(K+2)$: the condition becomes
+\begin{equation}\label{eq:q}
+q(t,x)=t(t-1)-k\,tx+2\,x(x-1)=0,
+\end{equation}
+which is Luca and Szalay's eq.~(6) \cite[page 55]{LS} at $(A,B,C)=(1,-k,2)$; their $(x,y)=(K+2,n-K)$ is our $(t,x)$. At $p=1$ the condition reads $2l=k$ and \eqref{eq:q} reads $x(2x-2-k)=0$ with $x=l+1$, the same equation, with no solution at odd $k$. So $Q_{p+l}(-l)=0$ exactly when $q(t,x)=0$, as in \cite[Section 4.6]{H} and \cite[section 2.2]{W}. [Proved; checked against the definition on 33{,}204 pairs, N1.]
+
+A \emph{meeting pair} has $t\ge1$, $x\ge0$ and $t+x\ge2$. Write $Z_k$ for the set of whole zeros of $q$ with $t,x\ge0$: the meeting pairs that vanish, and the three small zeros $(0,0)$, $(0,1)$, $(1,0)$, which lie outside that range. There are no others, since $t=0$ forces $x\in\{0,1\}$ and $t=1$ forces $x=0$ at odd $k$. A zero with $t\ge3$ and $x\ge2$ is a solution $(n,K)=(t+x-2,t-2)$ in positive integers with all three coefficients nonzero; the range $1\le K<K+2\le n-1$ of Luca and Szalay's Theorem is $t\ge3$ and $x\ge3$ [N1].
+
+\medskip
+\noindent\textbf{The Pell form.} With $D=k^2-8$, $N=8(k+3)$, $X=Dx+k+4$ and $Y=2t-kx-1$,
+\begin{equation}\label{eq:pell}
+X^2-DY^2-N=-4D\,q(t,x),
+\end{equation}
+so the zeros of $q$ are the solutions of $X^2-DY^2=N$ for which $t$ and $x$ come out whole. These $X$, $Y$ and $N$ are Luca and Szalay's $X$, $Y$ and $E$ of their eq.~(5) \cite[page 55]{LS} at $(1,-k,2)$. [Identity \eqref{eq:pell}: a polynomial identity, checked on a grid sized to its degrees, N2.] The conic is a hyperbola: $D>0$, and its $3\times3$ matrix has determinant $-(k+3)/2\ne0$ [N2]. $D$ is a square only at $k=3$ ($k^2-m^2=8$ forces $k-m=2$ and $k+m=4$). There the conic is still a proper hyperbola, with rational asymptotes, and $X^2-Y^2=48$ has finitely many solutions.
+
+\subsection{The two jumps and the map they compose to}
+For fixed $x$, $q$ is monic in $t$ with root sum $kx+1$; for fixed $t$, $q/2$ is monic in $x$ with root sum $kt/2+1$. So
+\[
+J_x(t,x)=(kx+1-t,\;x),\qquad J_t(t,x)=(t,\;kt/2+1-x)
+\]
+are involutions of the rational points of the conic \cite[Section 4.6]{H}. $J_x$ is whole at every whole point. $J_t$ is whole at a whole point exactly when $t$ is even, since $k$ is odd; when $t$ is odd it lands on a point whose $x$ is a half-integer. The composite $M=J_x\circ J_t$,
+\[
+M(t,x)=\Bigl(\bigl(\tfrac{k^2}{2}-1\bigr)t-kx+k+1,\;\tfrac{k}{2}t-x+1\Bigr),
+\]
+fixes the conic's centre $(c,x_c)$, with $c=2(k+2)/(8-k^2)$ and $x_c=(k+4)/(8-k^2)$. Its linear part $\begin{pmatrix}k^2/2-1&-k\\k/2&-1\end{pmatrix}$ has determinant $1$ and trace
+\[
+T=\tfrac{k^2}{2}-2=\tfrac{k^2-4}{2},
+\]
+a half at odd $k$, and $J_t\circ J_x$ is its inverse. [Proved by the display; checked exactly at every odd $k$ from 3 to 2101, N2.]
+
+\subsection{Islands}
+Let $G_k$ be the graph on $Z_k$ with an edge from $P$ to $J_xP$ and from $P$ to $J_tP$ whenever that point is whole and differs from $P$. An \emph{island} is a connected piece of $G_k$. Theorem~\ref{thm:main}(b) shows that each island is a path, the maximal path of zeros joined by whole jumps of \cite[section 2.2]{W}. The \emph{height} of a zero is $t+x$. At even $k$ the jump $J_t$ is whole at every whole point, so no walk stops on a half; at odd $k$ walks do, and that is the subject here. For a nonzero rational, $v_2(a/b)=v_2(a)-v_2(b)$ is its $2$-adic order, and $v_2(0)=+\infty$.
+
+\section{The theorem}\label{sec:thm}
+
+\begin{theorem}\label{thm:main}
+Let $k\ge3$ be odd and $s=v_2(k+3)$. Every island of $G_k$:
+\begin{itemize}
+\item[(a)] is finite and has exactly $2s+4=2v_2(k+3)+4$ members;
+\item[(b)] is a path $W_0,W_1,\dots,W_{2s+3}$ with $W_{i+1}=J_xW_i$ for even $i$ and $W_{i+1}=J_tW_i$ for odd $i$, in which $t$ is odd at $W_0$ and at $W_{2s+3}$ and even at every other member, so that $J_t$ of either end lands on a point whose $x$ is a half-integer;
+\item[(c)] past each end, the $j$-th point of the walk that continues the alternation (beginning with $J_t$, then $J_x$, and so on) has $v_2(t)=-\lfloor j/2\rfloor$ and $v_2(x)=-\lceil j/2\rceil$;
+\item[(d)] is the set of all whole points in its orbit under the group generated by $J_x$ and $J_t$.
+\end{itemize}
+\end{theorem}
+
+Proved in Section~\ref{sec:proof}. The second model checked the proof twice on 27 November 2026: in the proof attempt this note is drawn from, and in this note's text of that date. Both times it followed every step by hand and found no step that fails and no step that assumes what it proves; with its own code it recomputed every identity of the proof attempt, and every number in this note. These are one model's checks, not a mathematician's read.
+
+\begin{corollary}\label{cor:main}
+Let $k\ge3$ be odd.
+\begin{itemize}
+\item[(i)] \emph{Finiteness.} Every island is finite, $k=3$ included.
+\item[(ii)] \emph{Past the ends.} The walk past an end never returns to a whole point, and the $2$-adic orders of its coordinates fall as in (c).
+\item[(iii)] \emph{One island, one orbit.} The two walks past the ends of one island never meet, and the walks of two different islands never meet.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+(i) is (a). (ii): by (c), $v_2(x)\le-1$ at every $j\ge1$. (iii): by (d) and step (vi) of the proof, the orbit of an island is one two-way walk that meets no point twice, and two different islands lie in different orbits.
+\end{proof}
+
+The chases of 3 November 2026 measured the length law at the 198 odd $k$ from 5 to 399, and argued finiteness at odd $k\ge5$ by a lattice argument on $M$ \cite[section 2.3]{W}. Part (i) gives finiteness by another route, with $k=3$ included and no separate case. The same chases measured the law (c) at every step past every end they walked, and argued only its short induction; part (c) proves it.
+
+\begin{remark}[$k=3$]\label{rem:k3}
+Here $s=1$, $D=1$ and $N=48$. The equation $X^2-Y^2=48$ has 12 integer solutions; they give 12 whole zeros, and the 6 with $t,x\ge0$ form one island: $(1,0)$, $(0,0)$, $(0,1)$, $(4,1)$, $(4,6)$, $(15,6)$ [N7]. The proof of Theorem~\ref{thm:main} does not use that $D$ is not a square.
+\end{remark}
+
+\begin{remark}[infinitely many islands at odd $k\ge5$]\label{rem:inf}
+Argued here. The second model's check of this note's text of 27 November 2026 read it line by line, redid the computation below at every odd $k$ from 5 to 31 with its own code, and found no step that fails; that is one model's check, and no mathematician has read it. At odd $k\ge5$, $D$ is not a square. Let $\varepsilon$ be the fundamental unit of norm $1$ of $\mathbb Z[\sqrt D]$. The units of the finite ring $\mathbb Z[\sqrt D]/2D$ form a finite group, so some positive power of $\varepsilon$ is $1$ modulo $2D$; let $\eta$ be the smallest such power. The zero $(0,0)$ gives $X_0+Y_0\sqrt D=k+4-\sqrt D$. For $m\ge1$ put $X_m+Y_m\sqrt D=(X_0+Y_0\sqrt D)\eta^m$. Then $X_m^2-DY_m^2=N$ and $(X_m,Y_m)\equiv(X_0,Y_0)$ modulo $2D$, so $x=(X_m-k-4)/D$ is whole and even, and $t=(Y_m+kx+1)/2$ is whole. Both $X_0+Y_0\sqrt D$ and $X_0-Y_0\sqrt D$ are positive, so $X_m$ grows without bound and $x>0$ for all large $m$; then both roots $t$ of $q(\cdot,x)=0$ are at least $0$, since their product $2x(x-1)$ is at least $0$ and their sum $kx+1$ is positive. These zeros are distinct, so $Z_k$ is infinite, and by Theorem~\ref{thm:main}(a) there are infinitely many islands. This writes out the two steps that a check of the working page on 27 November 2026 found unstated in its sentence: the finite order of the unit modulo $2D$, and the sign along the orbit. [Checked by exact computation at every odd $k$ from 5 to 31: $m=1$ gives a whole zero outside the island of $(0,0)$, whose own island has $2s+4$ members; at $k=5$, $\eta=\varepsilon^{34}$ and that $x$ has 62 digits; N9.]
+\end{remark}
+
+\section{The proof}\label{sec:proof}
+
+\subsection{The walk, in coordinates}
+Fix a rational point $W_0=(a_0,b_0)$ of the conic and walk both ways, alternating the jumps:
+\[
+W_{2j+1}=J_xW_{2j},\qquad W_{2j+2}=J_tW_{2j+1}\qquad(j\in\mathbb Z),
+\]
+going back by the same involutions. Write $W_{2j}=(a_j,b_j)$. Then $W_{2j+1}=(a_{j+1},b_j)$: the walk is a staircase whose $t$-values are the $a_j$ and whose $x$-values are the $b_j$. By the definitions,
+\begin{equation}\label{eq:W}
+a_{j+1}=kb_j+1-a_j,\qquad b_{j+1}=\tfrac{k}{2}a_{j+1}+1-b_j.
+\end{equation}
+
+\begin{lemma}[the $t$-values and the invariant]\label{lem:inv}
+Put $c=2(k+2)/(8-k^2)$, $y_j=a_j-c$ and $I=k^2(k+3)/(8-k^2)$. For every $j$:
+\begin{itemize}
+\item[\textup{(R)}] $a_{j+1}=Ta_j-a_{j-1}+(k+2)$; so $y_{j+1}=Ty_j-y_{j-1}$, that is, $2y_{j+1}=(k^2-4)y_j-2y_{j-1}$;
+\item[\textup{(C)}] $y_{j+1}^2-y_jy_{j+2}=y_j^2-Ty_jy_{j+1}+y_{j+1}^2=I$.
+\end{itemize}
+Moreover $I=-k^2N/(8D)$, and $v_2(I)=v_2(k+3)$.
+\end{lemma}
+
+\begin{proof}
+(R). By \eqref{eq:W}, $kb_j=\frac{k^2}{2}a_j+k-kb_{j-1}$ and $kb_{j-1}=a_j+a_{j-1}-1$. Putting both into $a_{j+1}=kb_j+1-a_j$ gives $a_{j+1}=(\frac{k^2}{2}-2)a_j-a_{j-1}+k+2$. Since $(2-T)c=\frac{8-k^2}{2}\cdot\frac{2(k+2)}{8-k^2}=k+2$, the number $c$ is the fixed value of (R), and subtracting gives $y_{j+1}=Ty_j-y_{j-1}$.
+
+(C). The two forms in (C) are equal by $y_{j+2}=Ty_{j+1}-y_j$. Put $I_j=y_j^2-Ty_jy_{j+1}+y_{j+1}^2$. Then
+\[
+I_{j+1}-I_j=y_{j+2}(y_{j+2}-Ty_{j+1})+y_j(Ty_{j+1}-y_j)=-y_{j+2}y_j+y_jy_{j+2}=0,
+\]
+so $I_j$ is one number along the whole walk. This is the classical identity of Simson and Cassini for a second-order recurrence whose second coefficient is $1$, proved here in place. For its value: $W_0$ and $W_1$ lie on the conic with the same $x=b_0$, so $a_0$ and $a_1$ are the two roots of $t^2-(1+kb_0)t+2b_0(b_0-1)$, and $S=a_0+a_1=1+kb_0$, $\Pi=a_0a_1=2b_0(b_0-1)$. With $2+T=k^2/2$ and $(2-T)c=k+2$,
+\begin{align}
+I_0&=S^2-(2+T)\Pi-(2-T)cS+(2-T)c^2\label{eq:I1}\\
+&=(1+kb_0)^2-k^2b_0(b_0-1)-(k+2)(1+kb_0)+(k+2)c\notag\\
+&=-(k+1)+(k+2)c=\frac{k^2(k+3)}{8-k^2}.\notag
+\end{align}
+The variable $b_0$ cancels, so $I$ is the same at every point of the conic. Each step is a polynomial identity: the top line, from $y_0^2-Ty_0y_1+y_1^2$, is one in $(a_0,a_1,c,T)$; the passage from the top line to $-(k+1)+(k+2)c$, with $S$, $\Pi$, $T$ and $c$ put in and the denominator $8-k^2$ cleared, is one in $(k,b_0)$; the last equality is one in $k$. Each was checked on a grid with more points in each variable than its degree there, which proves it [N3].
+
+At $W_0$, $y_0+y_1=1+kb_0-2c=kX/D$, since $1-2c=k(k+4)/D$, and $y_1-y_0=a_1-a_0=-Y$, in the coordinates of \eqref{eq:pell}. So
+\[
+I=\tfrac14\bigl((2-T)(y_0+y_1)^2+(2+T)(y_1-y_0)^2\bigr)=-\frac{k^2}{8D}\,(X^2-DY^2)=-\frac{k^2N}{8D}.
+\]
+Since $k^2$ and $D$ are odd, $v_2(I)=v_2(N)-3=v_2(k+3)$, which also follows at once from $I=k^2(k+3)/(8-k^2)$ [checked at every odd $k$ from 3 to 300{,}001, N2].
+\end{proof}
+
+So the $k+3$ in the law is $N/8$, the constant of the Pell form. Write $\nu=v_2$ below.
+
+\begin{lemma}[the graph on $t,x\ge0$]\label{lem:graph}
+Let $k\ge3$ be odd.
+\begin{itemize}
+\item[(a)] $J_x$ maps $Z_k$ into $Z_k$. $J_t$ maps a point of $Z_k$ with $t$ even into $Z_k$, and a point with $t$ odd to a point whose $x$ is a half-integer.
+\item[(b)] Neither jump fixes a point of $Z_k$.
+\item[(c)] On a walk from a whole point, every $a_j$ and $b_j$ lies in $\mathbb Z[1/2]$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) $t'=kx+1-t$ is whole. $t$ and $t'$ are the two roots of $t^2-(1+kx)t+2x(x-1)$, so $tt'=2x(x-1)\ge0$ and $t+t'=kx+1\ge1$, which give $t'\ge0$. For $J_t$, $x'=kt/2+1-x$ is whole exactly when $kt$ is even, that is, when $t$ is even, and a half-integer when $t$ is odd. When it is whole, $xx'=t(t-1)/2\ge0$ and $x+x'=kt/2+1\ge1$ give $x'\ge0$.
+(b) $J_x$ fixes $(t,x)$ only at a double root in $t$, where $(1+kx)^2-8x(x-1)=(k^2-8)x^2+(2k+8)x+1=0$; for $x\ge0$ and $k\ge3$ the left side is at least $1$. $J_t$ fixes $(t,x)$ only at a double root in $x$, where $(kt+2)^2-8t(t-1)=(k^2-8)t^2+(4k+8)t+4=0$; for $t\ge0$ the left side is at least $4$.
+(c) \eqref{eq:W} and its backward form $b_{j-1}=\frac{k}{2}a_j+1-b_j$, $a_{j-1}=kb_{j-1}+1-a_j$ divide only by $2$.
+\end{proof}
+
+\begin{corollary}[parity read through the $2$-adic order]\label{cor:parity}
+On a walk from a whole point, $\nu(c)=1$, since $k+2$ and $8-k^2$ are odd, and for every $j$: $a_j$ is an even whole number exactly when $\nu(y_j)\ge1$; an odd whole number exactly when $\nu(y_j)=0$; and not whole exactly when $\nu(y_j)<0$.
+\end{corollary}
+
+\begin{proof}
+$a_j=y_j+c$ with $\nu(c)=1$, and by Lemma~\ref{lem:graph}(c), $a_j$ is whole exactly when $\nu(a_j)\ge0$. The three cases cover every value of $\nu(y_j)$ and exclude each other.
+\end{proof}
+
+\subsection{The \texorpdfstring{$2$}{2}-adic core}
+The rules used, each proved in one line: $\nu(uw)=\nu(u)+\nu(w)$; $\nu(u+w)\ge\min(\nu(u),\nu(w))$, with equality when $\nu(u)\ne\nu(w)$; and if $\nu(u)=\nu(w)=n$ is finite, then $\nu(u-w)\ge n+1$, because $u=2^nu'$ and $w=2^nw'$ with $u'$, $w'$ odd over odd, and $u'-w'$ is even over odd.
+
+\begin{lemma}[the tent]\label{lem:tent}
+Let $y_j$, for $j$ running over all integers, be rationals with
+\begin{itemize}
+\item[\textup{(R$'$)}] $2y_{j+1}=hy_j-2y_{j-1}$ for every $j$, with $h$ odd;
+\item[\textup{(C$'$)}] $y_{j+1}^2-y_jy_{j+2}=I$ for every $j$, with $I\ne0$ and $s=\nu(I)\ge1$;
+\item[] $\nu(y_0)=0$ and $\nu(y_1)=1$.
+\end{itemize}
+Then $\nu(y_j)=\min(j,\,s+2-j)$ for every $j$, except at $j=s/2+1$ when $s$ is even, where $\nu(y_j)\ge s/2+2$. In particular $\nu(y_j)\ge1$ for $1\le j\le s+1$, $\nu(y_{s+2})=0$, and $\nu(y_j)<0$ for $j<0$ and for $j>s+2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1, falling.} If $y_{j+1}\ne0$ and $\nu(y_{j+1})\le\nu(y_j)$, then $\nu(y_{j+2})=\nu(y_{j+1})-1$: in $2y_{j+2}=hy_{j+1}-2y_j$ the term $hy_{j+1}$ has order $\nu(y_{j+1})$, since $h$ is odd, and the term $2y_j$ has the larger order $\nu(y_j)+1$. The hypothesis then holds one index on, so $\nu(y_{j+1+n})=\nu(y_{j+1})-n$ for every $n\ge0$. (R$'$) reads the same with the index reversed, so the backward form holds too: if $y_{j-1}\ne0$ and $\nu(y_{j-1})\le\nu(y_j)$, then $\nu(y_{j-1-n})=\nu(y_{j-1})-n$ for $n\ge0$.
+
+\emph{Step 2, rising.} If $\nu(y_{j-1})=j-1$, $\nu(y_j)=j$ and $2j<s$, then $\nu(y_{j+1})=j+1$: (C$'$) at $j-1$ says $I=y_j^2-y_{j-1}y_{j+1}$; the term $y_j^2$ has order $2j<s=\nu(I)$, so $y_{j-1}y_{j+1}$ has order exactly $2j$ (otherwise $\nu(I)$ would be at most $2j$), and $\nu(y_{j+1})=2j-(j-1)$.
+
+\emph{Step 3, up to the turn.} Let $r=\lceil s/2\rceil$. From $\nu(y_0)=0$ and $\nu(y_1)=1$, Step 2 applies at $j=1,2,\dots,r-1$, each with $2j\le2r-2<s$. So $\nu(y_j)=j$ for $0\le j\le r$.
+
+\emph{Step 4, the turn, $s$ odd} ($s=2r-1$). (C$'$) at $r-1$: $I=y_r^2-y_{r-1}y_{r+1}$, with $\nu(y_r^2)=2r>s$. So $\nu(y_{r-1}y_{r+1})=s$ and $\nu(y_{r+1})=s-(r-1)=r=\nu(y_r)$. Step 1 gives $\nu(y_{r+1+n})=r-n$, which is $s+2-j$ at $j=r+1+n$.
+
+\emph{Step 4, the turn, $s$ even} ($s=2r$, $r\ge1$). (C$'$) at $r-1$: $I=y_r^2-y_{r-1}y_{r+1}$, with $\nu(y_r^2)=2r=s$. If $\nu(y_{r+1})\le r$, the second term has order at most $2r-1$, and then $\nu(I)\le2r-1$: impossible. If $\nu(y_{r+1})=r+1$, both terms have order $2r$ and their difference has order at least $2r+1$: impossible. So $\nu(y_{r+1})\ge r+2$ ($y_{r+1}=0$ is allowed). Then (C$'$) at $r$: $I=y_{r+1}^2-y_ry_{r+2}$, with $\nu(y_{r+1}^2)\ge2r+4>s$, so $\nu(y_ry_{r+2})=s$ and $\nu(y_{r+2})=r$, below $\nu(y_{r+1})$. Step 1 gives $\nu(y_{r+2+n})=r-n$, which is $s+2-j$ at $j=r+2+n$.
+
+\emph{Step 5, backward.} $y_0\ne0$ and $\nu(y_0)=0\le\nu(y_1)=1$, so the backward form of Step 1 gives $\nu(y_{-n})=-n$ for $n\ge0$.
+
+So $\nu(y_j)=j$ for $j\le r$; $\nu(y_j)=s+2-j$ for $j\ge r+1$ ($s$ odd) or $j\ge r+2$ ($s$ even); and $\nu(y_{r+1})\ge r+2$ when $s$ is even. Since $\min(j,s+2-j)=j$ exactly when $j\le s/2+1$, this is the statement.
+\end{proof}
+
+\begin{lemma}[no endless climb]\label{lem:climb}
+If $y_j$ satisfy \textup{(R$'$)} and \textup{(C$'$)} with $I\ne0$, then for every $j_0$ some $j\ge j_0$ has $\nu(y_j)\le0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\nu(y_j)\ge1$ for every $j\ge j_0$. If some $j\ge j_0$ has $y_{j+1}\ne0$ and $\nu(y_{j+1})\le\nu(y_j)$, Step 1 of Lemma~\ref{lem:tent} (which uses only (R$'$)) makes the orders fall by one at every later index, so in the end they drop below $1$: a contradiction. Otherwise no $y_j$ with $j\ge j_0$ is $0$ (a zero is followed by a term that is not zero, since two zeros in a row would make $I=0$, and that pair falls in the case above), and the orders climb by at least one at every step. Then $\nu(I)=\nu(y_{j+1}^2-y_jy_{j+2})\ge\min(2\nu(y_{j+1}),\nu(y_j)+\nu(y_{j+2}))$ grows without bound, so $I=0$: a contradiction.
+\end{proof}
+
+\subsection{Proof of the theorem}
+Take any island and a member $P$ of it, and walk from $W_0=P$. Its $y_j$ satisfy (R$'$) with $h=k^2-4$, which is odd, and (C$'$) with $I=k^2(k+3)/(8-k^2)\ne0$ (Lemma~\ref{lem:inv}).
+
+\emph{(i) An end exists.} By Lemma~\ref{lem:climb}, some $j\ge1$ has $\nu(y_j)\le0$, so by Corollary~\ref{cor:parity} some $a_j$ with $j\ge1$ is not an even whole number. Let $n$ be the least such $j$. Then $W_0,\dots,W_{2n-1}$ are whole: $W_{2j+1}=J_xW_{2j}$ is whole when $W_{2j}$ is (Lemma~\ref{lem:graph}(a)), and $W_{2j+2}=J_tW_{2j+1}$ is whole when $a_{j+1}$ is even. They lie in $P$'s island, since consecutive ones are joined by whole jumps and differ (Lemma~\ref{lem:graph}(b)). And $a_n=t(W_{2n-1})$ is whole and not even, so it is odd: the island has a member $P_0$ with $t$ odd.
+
+\emph{(ii) Walk from the end.} Start again with $W_0=P_0$, so $W_1=J_xP_0$, $W_2=J_tW_1$, and so on; the island of $P_0$ is the island of $P$. Now $a_0$ is odd, so $\nu(y_0)=0$. And $a_0a_1=2b_0(b_0-1)$ is a multiple of $4$, so $4$ divides $a_1$, and $\nu(y_1)=1$ since $\nu(a_1)\ge2>\nu(c)$. With $s=\nu(I)=v_2(k+3)\ge1$, Lemma~\ref{lem:tent} applies: $\nu(y_j)\ge1$ for $1\le j\le s+1$, and $\nu(y_{s+2})=0$. By Corollary~\ref{cor:parity}, $a_1,\dots,a_{s+1}$ are even and $a_{s+2}$ is odd. By \eqref{eq:W} and induction, $b_0,\dots,b_{s+1}$ are whole. So $W_0,\dots,W_{2s+3}$ are whole, and by Lemma~\ref{lem:graph}(a), applied along the run, they lie in $Z_k$; $W_0$ and $W_{2s+3}$ have $t$ odd ($a_0$ and $a_{s+2}$), and the members between them have $t$ in $\{a_1,\dots,a_{s+1}\}$, all even. The two points just outside, $W_{-1}=J_tW_0$ and $W_{2s+4}=J_tW_{2s+3}$, are $J_t$ of points with $t$ odd, so they are not whole.
+
+\emph{(iii) The run is the island.} The run $W_0,\dots,W_{2s+3}$ is joined up by whole jumps. A member $W_i$ of the run has at most two neighbours in $G_k$, $J_xW_i$ and $J_tW_i$, and these are $W_{i-1}$ and $W_{i+1}$, because the walk alternates the two jumps. A neighbour outside the run would be $W_{-1}$ or $W_{2s+4}$, and those are not whole. So the run is all of one island: the island of $P_0$, which is the island of $P$.
+
+\emph{(iv) Its members are distinct.} Suppose $W_{i_1}=W_{i_2}$ with $0\le i_1<i_2\le2s+3$. If $i_2-i_1$ is odd, the jump out of $W_{i_1}$ forward and the jump into $W_{i_2}$ are the same involution (the jump between positions $i$ and $i+1$ is $J_x$ for $i$ even and $J_t$ for $i$ odd, and $i_1$ and $i_2-1$ have the same parity), so $W_{i_1+1}=W_{i_2-1}$; repeating gives $W_m=W_{m+1}$ with $m=(i_1+i_2-1)/2$, a point of $Z_k$ fixed by a jump, against Lemma~\ref{lem:graph}(b). If $i_2-i_1$ is even, the walk repeats, $W_{i_1+i}=W_{i_2+i}$ for every $i$; then the $a_j$ repeat and their $2$-adic orders are bounded below, while Lemma~\ref{lem:tent} gives $\nu(y_j)=s+2-j$ for $j>s+2$, which falls without bound. So the island has exactly $2s+4$ members. This proves (a) and (b).
+
+\emph{(v) Past the ends: part (c).} Walking past the end $W_0=P_0$, the $j$-th point is $W_{-j}$. By \eqref{eq:W} backward, $W_{-(2n-1)}=(a_{-(n-1)},b_{-n})$ and $W_{-2n}=(a_{-n},b_{-n})$. By Lemma~\ref{lem:tent}, $\nu(y_{-n})=-n$, so $\nu(a_{-n})=-n$ for $n\ge1$ (it is below $\nu(c)=1$), and $\nu(a_0)=0$. And $b_{-n}=(a_{-n}+a_{-n+1}-1)/k$ by \eqref{eq:W}, where $a_{-n}$ has the strictly lowest order of the three terms, so $\nu(b_{-n})=-n$. So at $j=2n-1$, $\nu(t)=-(n-1)=-\lfloor j/2\rfloor$ and $\nu(x)=-n=-\lceil j/2\rceil$; at $j=2n$ both are $-n$, which is again $-\lfloor j/2\rfloor$ and $-\lceil j/2\rceil$. The other end $W_{2s+3}$ is also a member with $t$ odd, and step (ii) run from it gives the same law there.
+
+\emph{(vi) The orbit: part (d).} The orbit of $P_0$ under the two jumps is the set of all $W_i$: the group the two involutions generate acts by alternating words, and those are exactly the steps of the walk. By Lemma~\ref{lem:tent} and Corollary~\ref{cor:parity}, $a_j$ is not whole for $j<0$ and for $j>s+2$, and $b_{-1}$ and $b_{s+2}$ are halves ($J_t$ of points with $t$ odd). So the only whole $W_i$ are $W_0$ to $W_{2s+3}$: one island per orbit. The walk is also one to one on all positions. A repeat with an even gap is ruled out as in (iv). A repeat with an odd gap would fold the walk at some position $m$, $W_m=W_{m+1}$, and reflect it, $W_{m-i}=W_{m+1+i}$; the reflection maps whole points to whole points, so it maps the run $0$ to $2s+3$ onto itself, which puts the fold at $m=s+1$: a whole point fixed by a jump, against Lemma~\ref{lem:graph}(b). So the walks past the two ends never meet each other and never come back to whole points, and two islands lie in different orbits, so their walks never meet. \qed
+
+\begin{remark}[Lucas sequences; not used in the proof]\label{rem:lucas}
+Every solution of $y_{j+1}=Ty_j-y_{j-1}$ is $y_j=y_1U_j(T,1)-y_0U_{j-1}(T,1)$, with Lucas's $U_n(P,Q)$ \cite{Lu} ($U_0=0$, $U_1=1$, $U_{n+1}=PU_n-QU_{n-1}$), and $U_n(T,1)=U_n(k^2-4,4)/2^{n-1}$ by induction. So, with $U_n=U_n(k^2-4,4)$, a whole number,
+\[
+2^{j-1}y_j=y_1U_j-2y_0U_{j-1},
+\]
+and $a_j$ is even exactly when $\nu(y_1U_j-2y_0U_{j-1})\ge j$. Since $k^2-4$ is odd, $U_{n+1}\equiv U_n$ modulo $2$, and every $U_n$ with $n\ge1$ is odd. The theorem on the $p$-adic order of Lucas sequences \cite{Sa}, as restated in \cite[Theorem 1.5]{MS}, is for primes $p$ that do not divide $Q$; here $Q=4$, so it says nothing at $p=2$. On a walk from an end both terms, $y_1U_j$ and $2y_0U_{j-1}$, have order exactly $1$ at every $j\ge2$, and the length is set by how far they cancel, which the invariant (C) controls. [The display and the parity: proved by induction; checked from every listed island end, N6.]
+\end{remark}
+
+\section{Worked examples}\label{sec:ex}
+Every number here is recomputed by the script of Section~\ref{sec:comp} (N1, N6, N7, N10).
+
+\emph{$k=5$, $s=3$.} The island of $(0,0)$ is
+\[
+(1,0),\ (0,0),\ (0,1),\ (6,1),\ (6,15),\ (70,15),\ (70,161),\ (736,161),\ (736,1680),\ (7665,1680),
+\]
+ten members, and $J_t$ of its two ends gives $x=7/2$ and $x=34967/2$. Its seven vanishing pairs $(p,l)$ are $(-4,5)$, $(-4,19)$, $(-68,83)$, $(-68,229)$, $(-734,895)$, $(-734,2414)$ and $(-7663,9343)$. For instance $(t,x)=(6,15)$ is $(n,K)=(19,4)$, and $\binom{19}{4}-5\binom{19}{5}+2\binom{19}{6}=3876-5\cdot11628+2\cdot27132=0$. Here $c=-14/17$, $T=21/2$, $I=-200/17$ and $\nu(I)=3$. From the end $W_0=(1,0)$:
+\begin{center}
+\begin{tabular}{c|cccccccccc}
+$j$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\\hline
+$a_j$ & $\frac{759}{4}$ & $\frac{35}{2}$ & $1$ & $0$ & $6$ & $70$ & $736$ & $7665$ & $\frac{159507}{2}$ & $\frac{3319015}{4}$\\
+$\nu(y_j)$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $2$ & $1$ & $0$ & $-1$ & $-2$\\
+$\min(j,s+2-j)$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $2$ & $1$ & $0$ & $-1$ & $-2$
+\end{tabular}
+\end{center}
+The $t$-values $a_0$ to $a_5$ have $a_0$ and $a_5$ odd: ten members, as the law says.
+
+\emph{$k=9$, $s=2$.} The island of $(0,0)$ has 8 members and ends at $(15247,1738)$. Its five vanishing pairs are $(p,l)=(-8,9)$, $(-8,53)$, $(-394,439)$, $(-394,2132)$ and $(-15245,16983)$, as in \cite[Section 4.6]{H}, where both ends stop at a half-integer root; $J_t$ of its ends gives $x=11/2$ and $x=133749/2$, as in \cite[section 2.4]{W}. From the end $(1,0)$, $\nu(y_j)=0,1,4,1,0$ for $j=0$ to $4$: Lemma~\ref{lem:tent} asks for at least $3$ at the middle, and the order there is $4$. The second island of \cite[Section 4.6]{H}, whose lowest member is $(t,x)=(12297247,53935738)$, that is $(p,l)=(-12297245,66232983)$, also has 8 members.
+
+\emph{$k=13$, $s=4$.} 12 members, ending at $(656788289,51134656)$; $\nu(y_j)=0,1,2,4,2,1,0$ for $j=0$ to $6$, so the middle meets the bound $4$ exactly. \emph{$k=29$, $s=5$:} 14 members, ending at $(386066595883585,13344451792320)$, with $\nu(y_j)=0,1,2,3,3,2,1,0$. \emph{$k=3$, $s=1$:} 6 members, ending at $(15,6)$ (Remark~\ref{rem:k3}).
+
+\section{Computations, at their real size}\label{sec:comp}
+Every number in this note is recomputed by one script, \texttt{note\_numbers\_2026-11-27.py}, whose output \texttt{note\_numbers\_output\_2026-11-27.txt} sits beside it; its sections are cited as N1 to N11. Exact Python integers and fractions, one process, under 15 seconds on a desktop processor.
+\begin{description}
+\item[N1] \eqref{eq:row}, and $Q_{p+l}(-l)=0$ exactly when $q=0$, against the definition: odd $k$ from 3 to 25, $-30\le p\le1$, $0\le l\le100$, $x\ge0$; 33{,}204 pairs, 0 mismatches.
+\item[N2, N3] \eqref{eq:pell}, the determinant, and the three identities behind \eqref{eq:I1}, on grids sized to their degrees (a proof); the centre and $M$ at the 1{,}050 odd $k$ from 3 to 2101; $\nu(c)=1$, $I=-k^2N/(8D)$ and $\nu(I)=v_2(k+3)$ at every odd $k$ from 3 to 300{,}001.
+\item[N4] The island of $(0,0)$ at every odd $k$ from 3 to 300{,}001: 150{,}000 values, 1{,}199{,}984 members, 0 misses. Checked for each: $2s+4$ distinct members, on the conic, with $t,x\ge0$; $t$ odd at both ends and even inside; no fixed point.
+\item[N5] The island of $(0,0)$ at 2{,}710 larger values of $k$ (2{,}702 distinct): $k=2^eu-3$ with $e$ from 1 to 199 or $e\in\{256,300,400\}$ and $u\in\{1,3,5,7,11,2^{61}-1\}$ (1{,}210 values), and 1{,}500 odd $k$ with $(k-1)/2$ drawn at random from 1 to $10^m$, and $m$ drawn from 2 to 60 for each (seed 20261127). The largest $k$ has 139 digits and the longest island 804 members ($s=400$); 266{,}864 members, 0 misses. The same checks, except that the conic is checked exactly at both ends of each island (both jumps keep $q$ exactly).
+\item[N6] The 2{,}420 islands that the recount of 27 November 2026 listed at every odd $k$ from 3 to 2101, every island with a member at height at most $10^{200}$: one at $k=3$ and 2{,}419 at the odd $k$ from 5 to 2101 (56 at $k=5$), with one length at every $k$, $2s+4$. Each was walked again from a middle member: the same members, 0 misses. From each of the 4{,}840 ends, in exact fractions for $j$ from $-10$ to $s+12$: on the conic, (R), (C), the profile of Lemma~\ref{lem:tent}, whole exactly at the positions $0$ to $2s+3$, and the Lucas form of Remark~\ref{rem:lucas} with every $U_n$ odd; 0 failures. At the middle when $s$ is even, the order was exactly $s/2+2$ at 786 of the 1{,}556 such ends and higher at the other 770, so the ``at least'' of Lemma~\ref{lem:tent} is the right statement. Twenty steps past each end, 96{,}800 in all: no whole point, the law (c) at every step, and no point shared by two walks.
+\item[N7 to N11] Remark~\ref{rem:k3}, the other branch and $k=1$ (Section~\ref{sec:open}), Remark~\ref{rem:inf}, Section~\ref{sec:ex}, and the counts of the ranges named.
+\end{description}
+The theorem covers every island at every odd $k\ge3$ and every height; these computations reach finitely far, and they agree with it everywhere they reach. The recount built its listing from the definitions by a Pell listing up to height $10^{200}$, and the listing matched the chase tables of 3 November 2026 at all 1{,}050 values of $k$. This script walks the listed islands without rebuilding the listing, so the listing's completeness up to that height rests on that agreement, and the length check does not. N4, N5 and N6 cover the ranges of the second model's machine check of the proof attempt, which reached with its own code the same 150{,}000 values and 1{,}199{,}984 members as N4, the same 2{,}710 values and longest island of 804 members as N5, and the same 2{,}420 islands and 4{,}840 ends as N6, each with 0 misses. That check gave no member total for the values of N5, and it counted the orders at the middle over a wider set of ends than N6. The second model's check of this note's text of 27 November 2026 recomputed every number in it with its own code, the 266{,}864 members of N5 and the 786 and 770 of N6 among them, with no mismatch. The law was measured on 3 November 2026 at the 198 odd $k$ from 5 to 399 \cite[section 2.3]{W}; the recount carries it to 2101.
+
+\section{What the published record holds, and what the searches reached}\label{sec:lit}
+
+\noindent\textbf{Luca and Szalay \cite{LS}.} Their equation \cite[eq.~(3), page 54]{LS} is \eqref{eq:row} with $(A,B,C)=(1,-k,2)$, $n=l$ and $K=-p$. The paper was read in full on 2 November 2026 for the pass-sum note \cite[reference LS]{H}, and all eight of its pages, 53 to 60, were read again at the source on 27 November 2026. It holds:
+\begin{itemize}
+\item the conic, their eq.~(6) on page 55, $Ax^2+Bxy+Cy^2-Ax-Cy=0$ with $(x,y)=(K+2,n-K)$, which is \eqref{eq:q}; and the Pell-type equation $X^2-DY^2=E$ with $D=B^2-4AC$, $X=D(n-K)-A(B-2C)$, $Y=2A(K+2)+B(n-K)-A$ and $E=4A^2C(A-B+C)$ (their (5), page 55, and (8), page 56), which at $(1,-k,2)$ are the $D$, $X$, $Y$ and $N$ of \eqref{eq:pell};
+\item the split, in the proof of their Theorem (pages 56 and 57): for $D<0$, finitely many solutions of their (3) in their range; for $E\ne0$, finitely many solutions of (8) (or none) when $D$ is a perfect square, and when it is not, none or infinitely many, all lying in finitely many binary recurrent sequences built on the fundamental unit of norm $1$. At $k=3$, $D=1$ and $E=N=48$, so there are finitely many; the two in their range are $(n,K)=(8,2)$ and $(19,13)$, that is $(t,x)=(4,6)$ and $(15,6)$ [N7];
+\item their Theorem (page 54, with case (iii) on page 55): for $A>0$, $C\ne0$ and $\gcd(A,B,C)=1$, infinitely many solutions with $1\le K<K+2\le n-1$ force $B=A+C$ and $C<0$; or $(A,B,C)=(A_0^2,-2A_0C_0,C_0^2)$ with $A_0$, $C_0$ positive and coprime; or $B\ne A+C$, $D>0$ not a square, and every positive solution coming from (5). At $(1,-k,2)$ with odd $k\ge5$ only the last can hold;
+\item a remark (page 59) that in case (iii) the Pell equation (5) may have integer solutions of which none meets the congruence $X\equiv-A(B-2C)$ modulo $D$ that $n-K$ needs to be whole, and an Example 3 (page 59) in which the solutions $(X,Y)=(L_m,F_m)$ of $X^2-5Y^2=4$ give whole $(n,K)$ exactly when $m\equiv0$ modulo $4$.
+\end{itemize}
+So the Pell reduction, the split into none or infinitely many, the binary recurrent sequences on the unit that hold the Pell solutions, the finiteness at $(1,3,2)$, and the sorting of Pell solutions by congruences are in \cite{LS}. Its pages 53 to 60 hold no root swap such as $J_x$ or $J_t$ between solutions of their eq.~(3), no chain of solutions joined by such swaps, no swap that lands on a half-integer, and no length of such a chain.
+
+\medskip
+\noindent\textbf{Other neighbours,} as the reads of 27 November 2026 give them, through a fetch tool's account of each page or a database review. Lemmermeyer \cite{Le} studies Vieta jumping on $a^2-kab+b^2=k$ (its eq.~(1)) and related forms as norm equations in real quadratic fields, where multiplying by a unit is the pair of jumps. One form there carries weight $2$ on a square, $x^2-2kxy+2y^2=k$ (its Proposition 16), with an even cross coefficient, so both jumps are whole on it; no jump in the paper lands off the integers, its forms have no linear terms, and it states no chain length and no $2$-adic count. Miller, Nikolakopoulos and Srinivasan \cite{MNS} study $a^2+a+b^2+b=kab$, which $(a,b)=(-t,-x)$ turns into \eqref{eq:q} with the weight $2$ replaced by $1$; both jumps are whole there, and in a three-variable version (their Section 4.2) an example shows that a jump need not be whole, which they leave as a question. Luca and Szalay \cite{LS2} treat the squares of three neighbours, a different equation with finitely many solutions. OpenAlex lists two papers that cite \cite{LS}: \cite{LS2}, and Castro, Gonz\'alez and Medina \cite{CGM}, which by its abstract treats one linear equation in all the coefficients of a row, with nothing on Pell families, jumps or chains.
+
+\medskip
+\noindent\textbf{What the searches did not reach.} The searches done (2 November 2026, for the pass-sum note; 6 November 2026, published neighbours in textbook terms, at snippet level; 27 November 2026, the reads above, title searches on zbMATH Open, and the citing lists OpenAlex gives) did not reach a jump between solutions of the equation of \cite{LS} that lands on a half-integer, a finite chain of solutions joined by such jumps, or a chain length given by a $2$-adic count. Not found is not the same as not there, and whether any of this is new is a question for a specialist.
+
+\section{What is open}\label{sec:open}
+\begin{itemize}
+\item A mathematician's read of the proof. None has happened.
+\item The citation list of \cite{LS} on MathSciNet, asked for through a university library and not yet back. The citing lists on zbMATH were not reached.
+\item Remark~\ref{rem:inf} (infinitely many islands at each odd $k\ge5$) is argued here and has had one check, the second model's read of this note's text of 27 November 2026; no mathematician has read it, and its computation reaches odd $k$ from 5 to 31.
+\item The other branch of the conic, $t,x\le-1$, is outside the statement. The jumps keep it and the $2$-adic part of the proof does not use the sign, but there a jump can fix a whole point: at $k=5$, $J_x$ fixes $(-2,-1)$, whose piece $(-2,-1),(-2,-3),(-12,-3),(-12,-26),(-117,-26)$ has $5=s+2$ members [N8]. That pieces there have $2s+4$ members with no fixed point and $s+2$ with one is inferred, argued in outline only. At $k=1$ the conic is an ellipse ($D=-7$) and $J_t$ fixes $(2,1)$ [N8].
+\item The other weights $(1,k,c_2)$, the third jump along $t+x=l+2$, and the growth of the island count with the height are measured patterns of \cite[section 2.3]{W}, not covered here. The same two lemmas may carry to weights where $c_2/\gcd(k,c_2)$ is a prime, with that prime in place of $2$ (inferred, not worked).
+\end{itemize}
+
+\section*{Use of AI tools}
+The proof, the checking programs and this note were drafted with Anthropic's Claude at the author's direction. The literature searches were run with Anthropic's Claude at the author's direction. A second AI model, Anthropic's Claude Fable 5.2, which did not draft the proof, checked it line by line. None of these replaces a mathematician's reading, which this note still needs.
+
+\begin{thebibliography}{MNS}
+\bibitem[H]{H} Ronald Lee Hampton Jr., Proof pieces for a Mellin-Barnes closed form of a pass sum: Lemma L, Theorems P1, P2 and P3, and where the logarithms vanish, 27 October 2026, revised 6 November 2026 (version 1.4): Section 1.2 for $Q_n$, and Section 4.6, the remark on weights that do not read the same both ways.
+\bibitem[W]{W} Ronald Lee Hampton Jr., second math page, working draft of 6 November 2026, section 2, the islands at odd $k$; unpublished.
+\bibitem[LS]{LS} F. Luca and L. Szalay, Linear diophantine equation with three consecutive binomial coefficients, Acta Acad. Paed. Agriensis, Sect. Math. 31 (2004), pages 53 to 60. Read in full on 2 November 2026; all eight pages read again at the source on 27 November 2026. Example 2, page 58, prints $B=2$ for an equation whose middle coefficient is $-2$.
+\bibitem[LS2]{LS2} F. Luca and L. Szalay, Consecutive binomial coefficients satisfying a quadratic relation, Publ. Math. Debrecen 69 (2006), pages 185 to 194. Known from its zbMATH review; not read.
+\bibitem[Le]{Le} F. Lemmermeyer, Vieta jumping and small norms in quadratic number fields, arXiv 2601.15229 (2026), version 1.
+\bibitem[MNS]{MNS} Miller, Nikolakopoulos and Srinivasan, Fibonacci numbers and Vieta jumping for a rational Diophantine equation, arXiv 2605.19083 (2026), version 2.
+\bibitem[CGM]{CGM} Castro, Gonz\'alez and Medina, Diophantine equations with binomial coefficients and perturbations of symmetric Boolean functions, IEEE Trans. Inform. Theory 64, no. 2, pages 1347 to 1360; arXiv 1701.08409. Abstract only.
+\bibitem[Lu]{Lu} E. Lucas, Th\'eorie des fonctions num\'eriques simplement p\'eriodiques, Amer. J. Math. 1 (1878), pages 184 to 240 and 289 to 321. Cited for the notation.
+\bibitem[Sa]{Sa} C. Sanna, The $p$-adic valuation of Lucas sequences, Fibonacci Quart. 54 (2016), pages 118 to 124. Not read; its theorem as restated in \cite{MS}.
+\bibitem[MS]{MS} Murru and Sanna, On the $k$-regularity of the $k$-adic valuation of Lucas sequences, arXiv 1603.09310, version 3, Theorem 1.5.
+\end{thebibliography}
+
+\bigskip
+\noindent Drafted with AI assistance and verified against my records. Reviewed and approved by Ron Hampton.
+
+\end{document}

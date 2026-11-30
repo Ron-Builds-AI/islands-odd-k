@@ -1,0 +1,101 @@
+process: priority set to below normal: True
+process: 1 GiB committed-memory cap (job object) set: True
+python 3.14.5; started 2026-11-27 20:03:35
+
+N1. The equation, the conic, and Luca and Szalay's form by upper negation
+  window: odd k 3 to 25 (12 k), p from -30 to 1, l from 0 to 100, n = p + l >= 0: 33204 pairs
+  Q_(p+l)(-l) from the definition equals (-1)^x [C(l,-p) - k C(l,1-p) + 2 C(l,2-p)]: mismatches 0
+  Q_(p+l)(-l) = 0 exactly when q(t, x) = 0 (t = 2 - p, x = l + p): disagreements 0; vanishing pairs found 18
+  example k = 5: (t, x) = (6, 15) is (p, l) = (-4, 19) and (n, K) = (19, 4); C(19,4) = 3876, C(19,5) = 11628, C(19,6) = 27132; 3876 - 5*11628 + 2*27132 = 0; q(6,15) = 0
+  their range 1 <= K < K+2 <= n-1 is t >= 3 and x >= 3 (t 1 to 79, x 0 to 79): mismatches 0
+  zeros with t in {0, 1}, odd k 3 to 101, x up to 1000: [(0, 0), (0, 1), (1, 0)]
+  0.3 s
+
+N2. The conic, its centre, the map M, the Pell form, and the constants
+  X^2 - D Y^2 - N = -4 D q(t, x), with D = k^2 - 8, N = 8(k + 3), X = D x + k + 4, Y = 2t - k x - 1: 96 grid points (k 0..5, t 0..3, x 0..3; degrees 4, 2, 2), failures 0
+  the conic's 3x3 determinant is -(k + 3)/2 (16 values of k, degree <= 2): failures 0; at k = 3 it is -3
+  with B = A + C the form factors as (A t + C x)(t + x - 1): failures 0
+  centre (2(k+2)/(8-k^2), (k+4)/(8-k^2)) is where both partial derivatives vanish; M = J_x after J_t fixes it,
+  has linear part [[k^2/2 - 1, -k], [k/2, -1]], determinant 1, trace k^2/2 - 2 with denominator 2, and J_t after J_x undoes it: odd k 3 to 2101, 1050 k, failures 0
+  at k = 3 the eigenvalues of M are 2 and 1/2 (rational: D = 1)
+  odd k from 3 to 1000001 with k^2 - 8 a square: [3]
+  v2(c) = 1, (2 - T) c = k + 2, I = k^2 (k+3)/(8 - k^2) = -k^2 N/(8 D), v2(I) = v2(k+3): odd k 3 to 300001, 150000 k, failures 0
+  k = 3: D = 1, N = 48, T = 5/2, c = -10, x_c = -7, I = -54, s = v2(k+3) = 1, v2(I) = 1
+  k = 5: D = 17, N = 64, T = 21/2, c = -14/17, x_c = -9/17, I = -200/17, s = v2(k+3) = 3, v2(I) = 3
+  k = 9: D = 73, N = 96, T = 77/2, c = -22/73, x_c = -13/73, I = -972/73, s = v2(k+3) = 2, v2(I) = 2
+  k = 13: D = 161, N = 128, T = 165/2, c = -30/161, x_c = -17/161, I = -2704/161, s = v2(k+3) = 4, v2(I) = 4
+  1.2 s
+
+N3. The value of the invariant, both steps as polynomial identities on grids sized to their degrees
+  step A: y0^2 - T y0 y1 + y1^2 = S^2 - (2+T)P - (2-T)cS + (2-T)c^2 with y_i = a_i - c, S = a0 + a1, P = a0 a1:
+    192 points (a0, a1, c in 0..3, T in 0..2; degrees at most 2, 2, 2, 1), failures 0
+  step B: with S = 1 + k b, P = 2b(b-1), T = (k^2-4)/2, c = 2(k+2)/(8-k^2), (8-k^2)[that expression - (-(k+1) + (k+2)c)] = 0:
+    176 points (k -7..8, b -5..5; degrees at most 4 and 2), failures 0
+  step C: -(k+1) + (k+2)c = k^2 (k+3)/(8-k^2), times 8 - k^2 (degree at most 3): 16 values of k, failures 0
+  1.2 s
+
+N4. The island of (0, 0) at every odd k from 3 to 300001 (the proof check's S1 range)
+  150000 k, 1199984 members in all, misses 0 (length 2 v2(k+3) + 4, distinct, on the conic, t, x >= 0, t odd at both ends and even inside, no fixed point); the three small zeros in it at every k: failures 0
+  1.9 s
+
+N5. The island of (0, 0) at the proof check's larger k (its S2 set, regenerated from seed 20261127)
+  members in all 266864; checked per island: length 2 v2(k+3) + 4, distinct, no fixed point, t, x >= 0, t odd at both ends and even inside, both ends on the conic exactly
+  k = 2^e u - 3 for e in 1..199 and 256, 300, 400, u in {1, 3, 5, 7, 11, 2^61 - 1}, k >= 3: 1210 k
+  random odd k = 2 r + 1, r from 1 to 10^m, m random in 2..60: 1500 k, digits 2 to 61
+  in all 2710 k (2702 distinct), largest k has 139 digits; longest island 804 members (v2(k+3) = 400); misses 0
+  7.4 s
+
+N6. The 11-27 recount listing (odd k 3 to 2101, every island with a member at height t + x <= 10^200)
+  k in the listing: 1050 (odd k 3 to 2101); islands: 2420; at odd k 5 to 2101: 2419; at k = 3: 1; at k = 5: 56
+  islands column of recount_summary.tsv sums to 2420
+  k with more than one length, or a length other than 2 v2(k+3) + 4: 0
+  every listed island re-walked from a middle member by this script's jumps: same members, length 2 v2(k+3) + 4, t odd at both ends and even inside: misses 0
+  from each of the 4840 ends, exact fractions for j from -10 to s + 12: ends failing any check 0
+    on the conic 241408, (R) 111024, (C) both forms 111024, tent profile 120704, whole exactly at positions 0..2s+3 241408, Lucas form with every U_n odd 67464
+    at the middle when s is even: order exactly s/2 + 2 at 786 ends, higher at 770 (ends with s even: 1556)
+    20 steps past each end: 96800 steps, whole points 0, the law v2(t) = -floor(j/2), v2(x) = -ceil(j/2) at every step, points shared by two walks at the same k 0
+  k = 9: island of (0, 0) has 8 members, 5 vanishing pairs [(-15245, 16983), (-394, 439), (-394, 2132), (-8, 9), (-8, 53)], end landings 11/2 and 133749/2; the island with lowest member (t, x) = (12297247, 53935738), that is (p, l) = (-12297245, 66232983), has 8 members and holds (473124396, 53935738) and (473124396, 2075124045): pass
+  13.4 s
+
+N7. k = 3: D = 1, X^2 - Y^2 = 48 has finitely many solutions; Z_3
+  integer solutions (X, Y): 12; integer zeros (t, x): 12; with t, x >= 0: 6: [(0, 0), (0, 1), (1, 0), (4, 1), (4, 6), (15, 6)]
+  one island, in walk order [(1, 0), (0, 0), (0, 1), (4, 1), (4, 6), (15, 6)], 6 members: pass
+  zeros with t >= 3 and x >= 2, as (t, x), (n, K), (C(n,K), C(n,K+1), C(n,K+2)), inside 1 <= K < K+2 <= n-1:
+    ((4, 6), (8, 2), (28, 56, 70), True)
+    ((15, 6), (19, 13), (27132, 11628, 3876), True)
+  C(n,K) - 3 C(n,K+1) + 2 C(n,K+2) = 0 at both: pass; D = B^2 - 4AC = 1
+  13.4 s
+
+N8. Outside the statement: the other branch at k = 5, and k = 1
+  k = 5: J_x fixes (-2, -1): True; the piece through it on the branch t, x <= -1: [(-2, -1), (-2, -3), (-12, -3), (-12, -26), (-117, -26)], 5 members = s + 2 = 5: pass
+  k = 1: q(2, 1) = 0 and J_t fixes (2, 1): True; D = -7 < 0 (an ellipse)
+  13.4 s
+
+N9. Infinitely many islands at odd k >= 5 (Remark 2.4): the unit's power that fixes the congruences mod 2D
+  odd k 5 to 31: fundamental unit by the continued fraction of sqrt(D); r = the order of the unit modulo 2D;
+  (k + 4 - sqrt D) times the unit to the power r gives a whole zero (t, x) in Z_k, outside the island of (0, 0), whose own island has 2 v2(k+3) + 4 members:
+    done (k, r, digits of x): [(5, 34, 62), (7, 82, 295), (9, 146, 971), (11, 226, 1441), (13, 322, 1406), (15, 434, 2987), (17, 562, 7111), (19, 706, 7276), (21, 866, 17596), (23, 1042, 17524), (25, 1234, 19530), (27, 206, 3412), (29, 1666, 12123), (31, 1906, 37126)]
+    not computed (the unit to the power r would pass 250000 digits) (k, r, digits of the unit): []
+  13.6 s
+
+N10. Worked examples
+  k = 5, island of (0, 0) from end to end: [(1, 0), (0, 0), (0, 1), (6, 1), (6, 15), (70, 15), (70, 161), (736, 161), (736, 1680), (7665, 1680)] (10 members)
+  landings of J_t past the two ends: x = 7/2 and x = 34967/2
+  from W_0 = (1, 0): j = -2..7; a_j = ['759/4', '35/2', '1', '0', '6', '70', '736', '7665', '159507/2', '3319015/4']
+    v2(y_j) = [-2, -1, 0, 1, 2, 2, 1, 0, -1, -2]; min(j, s + 2 - j) = [-2, -1, 0, 1, 2, 2, 1, 0, -1, -2] (s = 3)
+  k = 3: s = 1, island of (0, 0) has 6 members, the end away from (1, 0) is (15, 6); v2(y_j), j = 0..s+2: [0, 1, 1, 0]
+  k = 7: s = 1, island of (0, 0) has 6 members, the end away from (1, 0) is (189, 28); v2(y_j), j = 0..s+2: [0, 1, 1, 0]
+  k = 9: s = 2, island of (0, 0) has 8 members, the end away from (1, 0) is (15247, 1738); v2(y_j), j = 0..s+2: [0, 1, 4, 1, 0]
+  k = 13: s = 4, island of (0, 0) has 12 members, the end away from (1, 0) is (656788289, 51134656); v2(y_j), j = 0..s+2: [0, 1, 2, 4, 2, 1, 0]
+  k = 29: s = 5, island of (0, 0) has 14 members, the end away from (1, 0) is (386066595883585, 13344451792320); v2(y_j), j = 0..s+2: [0, 1, 2, 3, 3, 2, 1, 0]
+  vanishing pairs in the island of (0, 0) at k = 5: 7 (= 2s + 1), as (p, l): [(-4, 5), (-4, 19), (-68, 83), (-68, 229), (-734, 895), (-734, 2414), (-7663, 9343)]
+  k = 5: c = -14/17, T = 21/2, I = -200/17, v2(I) = 3
+  13.6 s
+
+N11. Ranges named in the note
+  odd k from 5 to 399: 198; odd k from 3 to 2101: 1050; odd k from 5 to 2101: 1049; odd k from 3 to 300001: 150000
+  2 v2(k+3) + 4 at k = 3, 5, 7, 9, 13, 29, 61, 125, 253: [6, 10, 6, 8, 12, 14, 16, 18, 20]
+
+peak working set 62.7 MiB; peak committed 56.4 MiB
+FAILURES: none
+ALL PASS, 13.6 s

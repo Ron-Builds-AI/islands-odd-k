@@ -1,0 +1,28 @@
+A. pairs 33204 eq(1) mismatches 0 Q=0 iff q=0 disagreements 0
+B. Pell identity and the LS forms at (1,-k,2): failures 0
+B. determinant, centre, M at odd k 3..2101 (1050 k): failures 0
+B. I, v2(I), v2(c) at odd k 3..300001 (150000 k): failures 0
+B. the invariant's value, three steps and the quarter form: failures 0
+C. odd k 3..300001: k 150000 members 1199984 misses 0   5.2 s
+D. larger k: 2710 distinct 2702 structured 1210 largest digits 139 longest 804 members 266864 misses 0   11.4 s
+E. listing: k 1050 range 3 2101 all odd True islands 2420 k=3: 1 k=5: 56 k>=5: 2419
+   ends 4840 ends with s even 1556 exact 786 higher 770 past steps 96800 shared 0 failures 0   17.2 s
+F. k=3: solutions 12 whole zeros 12 Z_3 [(0, 0), (0, 1), (1, 0), (4, 1), (4, 6), (15, 6)] island [(15, 6), (4, 6), (4, 1), (0, 1), (0, 0), (1, 0)]
+   (t,x) (4, 6) (n,K) (8, 2) in LS range True 0
+   (t,x) (15, 6) (n,K) (19, 13) in LS range True 0
+G. k=5 other branch piece [(-2, -1), (-2, -3), (-12, -3), (-12, -26), (-117, -26)] v2(k+3)+2 = 5
+H. [(5, 34, 62), (7, 82, 295), (9, 146, 971), (11, 226, 1441), (13, 322, 1406), (15, 434, 2987), (17, 562, 7111), (19, 706, 7276), (21, 866, 17596), (23, 1042, 17524), (25, 1234, 19530), (27, 206, 3412), (29, 1666, 12123), (31, 1906, 37126)]
+I. k=5 island [(1, 0), (0, 0), (0, 1), (6, 1), (6, 15), (70, 15), (70, 161), (736, 161), (736, 1680), (7665, 1680)]
+   landings 7/2 34967/2
+   vanishing pairs [(-4, 19), (-4, 5), (-68, 229), (-68, 83), (-734, 2414), (-734, 895), (-7663, 9343)]
+   a_j ['759/4', '35/2', '1', '0', '6', '70', '736', '7665', '159507/2', '3319015/4']
+   v2(y_j) [-2, -1, 0, 1, 2, 2, 1, 0, -1, -2] min [-2, -1, 0, 1, 2, 2, 1, 0, -1, -2]
+   k=9 8 (15247, 1738) [0, 1, 4, 1, 0]
+   k=13 12 (656788289, 51134656) [0, 1, 2, 4, 2, 1, 0]
+   k=29 14 (386066595883585, 13344451792320) [0, 1, 2, 3, 3, 2, 1, 0]
+   k=3 6 (15, 6) [0, 1, 1, 0]
+   k=9 pairs [(-15245, 16983), (-394, 439), (-394, 2132), (-8, 9), (-8, 53)] landings 11/2 133749/2
+   k=9 second island 8 (12297247, 53935738) q 0
+   k=9 listing: lowest heights of the first three islands [0, 66232985, 780180408001] 12297247+53935738 = 66232985
+J. ranges: odd 5..399: 198  odd 3..2101: 1050  odd 5..2101: 1049
+FAILS: none  total 17.8 s

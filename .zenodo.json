@@ -1,0 +1,21 @@
+{
+  "title": "The islands at odd k for the weights (1, k, 2): a length law",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Hampton Jr., Ronald Lee",
+      "affiliation": "VetTech Homefront LLC"
+    }
+  ],
+  "description": "At the weights (1, k, 2) and odd k of at least 3, the vanishing pairs of the author's pass-sum note, together with three small zeros, fall into islands joined by two root swaps. The note proves that every island has exactly 2 v2(k+3) + 4 members, at every height. The proof is elementary: one invariant of the walk, and the 2-adic order. Checked by exact computation over named ranges; not yet read by a mathematician. The proof, the checking programs and the note were drafted with an AI instrument (Anthropic's Claude) at the author's direction, and a second AI model that did not draft the proof checked it line by line; no mathematician has reviewed them yet. The note is under CC BY 4.0; its checking scripts, their data and their printed outputs are under the MIT License (LICENSE.md).",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "length law",
+    "vanishing pairs",
+    "root swaps",
+    "2-adic order",
+    "Pell form"
+  ],
+  "version": "1.0"
+}

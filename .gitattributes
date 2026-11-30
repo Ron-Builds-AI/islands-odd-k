@@ -1,0 +1,9 @@
+# Text files are stored and checked out with LF line ends on every platform, so SHA256SUMS.txt matches any clone
+* text=auto eol=lf
+*.pdf binary
+# These four were written on Windows with CR LF line ends. They are kept byte for byte, so each SHA-256 stays the one
+# its source record gives.
+checks/note_numbers_output_2026-11-27.txt -text
+checks/checker_recompute_output_2026-11-27.txt -text
+checks/data/recount_islands.jsonl -text
+checks/data/recount_summary.tsv -text
